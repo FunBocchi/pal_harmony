@@ -16,12 +16,14 @@ void OHAVPlayerOnInfoCallback(OH_AVPlayer *player, AVPlayerOnInfoType type, OH_A
 
 void OHAVPlayerOnErrorCallback(OH_AVPlayer *player, int32_t errorCode, const char *errorMsg, void *userData);
 
-void init_BGM_avplayer(RawFile *fp);
+void init_BGM_avplayer();
+void init_SEF_avplayer();
+
 
 void BGM_AVplayer(RawFile *fp);
 
 
-void init_SEF_avplayer(RawFile *fp);
+
 void SEF_AVplayer(RawFile *fp);
 void is_bgm_fLoop_player(bool p);
 void is_sef_fLoop_player(bool p);

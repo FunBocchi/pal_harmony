@@ -22,10 +22,8 @@ BOOL g_fUseMidi = FALSE;
 static bool g_fUseWav = false;
 // 初始化音乐系统
 void init_sound() {
-    RawFile *f = OH_ResourceManager_OpenRawFile(mNativeResMgr, "musics/1.mp3");
-    init_SEF_avplayer(f);
-    RawFile *f1 = OH_ResourceManager_OpenRawFile(mNativeResMgr, "musics/004.mp3");
-    init_BGM_avplayer(f1);
+    init_BGM_avplayer();
+    init_SEF_avplayer();
 }
 /*++
   Purpose:    Start playing the specified music.
