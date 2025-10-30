@@ -82,19 +82,38 @@ static void OnSurfaceDestroyedCB(OH_NativeXComponent *component, void *window) {
 }
 // Surface尺寸变化回调（需在类内声明为静态或全局函数）
 static void OnSurfaceChangedCB(OH_NativeXComponent *component, void *window) {
-    SAMPLE_LOGI("Surface changed: ");
 
-    // 典型处理逻辑：
-    // 1. 更新OpenGL/Vulkan视口
-    // glViewport(0, 0, width, height);
+    SAMPLE_LOGI("OnSurfaceChangedCB");
+    if ((component == nullptr) || (window == nullptr)) {
+        SAMPLE_LOGE("OnSurfaceCreatedCB: component or window is null");
+        return;
+    }
+    char idStr[OH_XCOMPONENT_ID_LEN_MAX + 1] = {'\0'};
+    uint64_t idSize = OH_XCOMPONENT_ID_LEN_MAX + 1;
+    if (OH_NativeXComponent_GetXComponentId(component, idStr, &idSize) != OH_NATIVEXCOMPONENT_RESULT_SUCCESS) {
+        SAMPLE_LOGE("OnSurfaceCreatedCB: Unable to get XComponent id");
+        return;
+    }
+    std::string id(idStr);
+    auto render = SampleXComponent::GetInstance(id);
+    OHNativeWindow *nativeWindow = static_cast<OHNativeWindow *>(window);
+    render->SetNativeWindow(nativeWindow);
 
-    // 2. 调整投影矩阵
-    // if (width > 0 && height > 0) {
-    //     float aspectRatio = (float)width / (float)height;
-    //     UpdateProjectionMatrix(aspectRatio);
-    // }
+    uint64_t width;
+    uint64_t height;
+    int32_t xSize = OH_NativeXComponent_GetXComponentSize(component, window, &width, &height);
+    if ((xSize == OH_NATIVEXCOMPONENT_RESULT_SUCCESS) && (render != nullptr)) {
+        render->SetHeight(height);
+        render->SetWidth(width);
+        SAMPLE_LOGI("OnSurfaceCreatedCB xComponent width = %{public}lu, height = %{public}llu", width, height);
+        tmp_face_buf = (uint32_t *)malloc(width * height * sizeof(uint32_t));
+        uint32_t *t = tmp_face_buf;
+
+        for (int i = 0; i < width * height; i++) {
+            *t++ = 0xff00ff00;
+        }
+    }
 }
-
 // Start display_sync_napi_frame_rate_setting_and_subscription_function_registration]
 static void TestCallback(OH_NativeXComponent *component, uint64_t timestamp, uint64_t targetTimestamp) {
     SAMPLE_LOGI("test callback timestamp = %{public}llu, targetTimestamp = %{public}llu", timestamp, targetTimestamp);
@@ -169,9 +188,15 @@ void SampleXComponent::DisPlay() {
     }
 
     uint32_t *tmp = tmp_face_buf;
+//    for (uint32_t y = 0; y < height_; y++) {
+//        for (uint32_t x = 0; x < width_; x++) {
+//            *pixel++ = *tmp++;
+//        }
+//    }
     for (uint32_t y = 0; y < height_; y++) {
-        for (uint32_t x = 0; x < width_; x++) {
-            *pixel++ = *tmp++;
+        for (uint32_t x = 0; x < bufferHandle_->stride / 4; x++) {
+            pixel[x + y * bufferHandle_->stride / 4] = tmp[x + y * width_];
+            
         }
     }
 
