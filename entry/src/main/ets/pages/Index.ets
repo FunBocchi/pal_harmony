@@ -70,8 +70,8 @@ struct Index {
       // 虚拟键盘, 只在手机和平板设备进行显示
       if (deviceInfo.deviceType === 'phone' || deviceInfo.deviceType === 'tablet') {
         Row() {
-          Column() {
-            Row() {
+          Column({ space: 6 }) {
+            Row({ space: 6 }) {
               Image($rawfile('1.png'))
                 .onTouch((event: TouchEvent) => {
                   if (event.type === TouchType.Down) {
@@ -94,7 +94,7 @@ struct Index {
                 .height(this.virtualKeySize)
             }
 
-            Row() {
+            Row({ space: 6 }) {
               Image($rawfile('4.png'))
                 .onTouch((event: TouchEvent) => {
                   if (event.type === TouchType.Down) {
@@ -120,6 +120,7 @@ struct Index {
           }
           .justifyContent(FlexAlign.End)
           .alignItems(HorizontalAlign.Start)
+          .rotate({ centerX: '50%', centerY: '50%', angle: -45 })
 
 
           Column() {
