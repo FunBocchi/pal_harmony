@@ -248,7 +248,12 @@ struct Index {
 
   // 设置画布大小
   setXComponentSurfaceRect(size: Size) {
-    this.XComponentWidth = size.height * 8 / 5;
-    this.XComponentHeight = size.height;
+    if (size.width / size.height > 1) { // 宽比高大
+      this.XComponentWidth = size.height * 8 / 5;
+      this.XComponentHeight = size.height;
+    } else { // 高比宽大
+      this.XComponentWidth = size.width;
+      this.XComponentHeight = size.width * 5 / 8;
+    }
   }
 }
