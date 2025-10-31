@@ -16,7 +16,7 @@
 import testNapi from 'libentry.so';
 import XComponentContext from '../interface/XComponentContext';
 
-import { display, router, window } from '@kit.ArkUI';
+import { window } from '@kit.ArkUI';
 import { KeyCode } from '@kit.InputKit';
 import { common } from '@kit.AbilityKit';
 import { deviceInfo } from '@kit.BasicServicesKit';
