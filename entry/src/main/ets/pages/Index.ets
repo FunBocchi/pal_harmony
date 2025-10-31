@@ -74,34 +74,20 @@ struct Index {
             Row() {
               Image($rawfile('1.png'))
                 .onTouch((event: TouchEvent) => {
-                  switch (event.type) {
-                    case TouchType.Down:
-                      if (this.xComponentContext1) {
-                        this.xComponentContext1.input(12, 1);
-                      }
-                      break;
-                    case TouchType.Up:
-                      if (this.xComponentContext1) {
-                        this.xComponentContext1.input(12, 0);
-                      }
-                      break;
+                  if (event.type === TouchType.Down) {
+                    this.emitKeyEvent(12, 1)
+                  } else if (event.type === TouchType.Up) {
+                    this.emitKeyEvent(12, 0)
                   }
                 })
                 .width(this.virtualKeySize)
                 .height(this.virtualKeySize)
               Image($rawfile('2.png'))
                 .onTouch((event: TouchEvent) => {
-                  switch (event.type) {
-                    case TouchType.Down:
-                      if (this.xComponentContext1) {
-                        this.xComponentContext1.input(10, 1);
-                      }
-                      break;
-                    case TouchType.Up:
-                      if (this.xComponentContext1) {
-                        this.xComponentContext1.input(10, 0);
-                      }
-                      break;
+                  if (event.type === TouchType.Down) {
+                    this.emitKeyEvent(10, 1)
+                  } else if (event.type === TouchType.Up) {
+                    this.emitKeyEvent(10, 0)
                   }
                 })
                 .width(this.virtualKeySize)
@@ -111,17 +97,10 @@ struct Index {
             Row() {
               Image($rawfile('4.png'))
                 .onTouch((event: TouchEvent) => {
-                  switch (event.type) {
-                    case TouchType.Down:
-                      if (this.xComponentContext1) {
-                        this.xComponentContext1.input(11, 1);
-                      }
-                      break;
-                    case TouchType.Up:
-                      if (this.xComponentContext1) {
-                        this.xComponentContext1.input(11, 0);
-                      }
-                      break;
+                  if (event.type === TouchType.Down) {
+                    this.emitKeyEvent(11, 1)
+                  } else if (event.type === TouchType.Up) {
+                    this.emitKeyEvent(11, 0)
                   }
                 })
                 .width(this.virtualKeySize)
@@ -129,17 +108,10 @@ struct Index {
 
               Image($rawfile('3.png'))
                 .onTouch((event: TouchEvent) => {
-                  switch (event.type) {
-                    case TouchType.Down:
-                      if (this.xComponentContext1) {
-                        this.xComponentContext1.input(13, 1);
-                      }
-                      break;
-                    case TouchType.Up:
-                      if (this.xComponentContext1) {
-                        this.xComponentContext1.input(13, 0);
-                      }
-                      break;
+                  if (event.type === TouchType.Down) {
+                    this.emitKeyEvent(13, 1)
+                  } else if (event.type === TouchType.Up) {
+                    this.emitKeyEvent(13, 0)
                   }
                 })
                 .width(this.virtualKeySize)
@@ -153,34 +125,20 @@ struct Index {
           Column() {
             Image($rawfile('21.png'))
               .onTouch((event: TouchEvent) => {
-                switch (event.type) {
-                  case TouchType.Down:
-                    if (this.xComponentContext1) {
-                      this.xComponentContext1.input(20, 1);
-                    }
-                    break;
-                  case TouchType.Up:
-                    if (this.xComponentContext1) {
-                      this.xComponentContext1.input(20, 0);
-                    }
-                    break;
+                if (event.type === TouchType.Down) {
+                  this.emitKeyEvent(20, 1)
+                } else if (event.type === TouchType.Up) {
+                  this.emitKeyEvent(20, 0)
                 }
               })
               .width(this.virtualKeySize)
               .height(this.virtualKeySize)
             Image($rawfile('22.png'))
               .onTouch((event: TouchEvent) => {
-                switch (event.type) {
-                  case TouchType.Down:
-                    if (this.xComponentContext1) {
-                      this.xComponentContext1.input(21, 1);
-                    }
-                    break;
-                  case TouchType.Up:
-                    if (this.xComponentContext1) {
-                      this.xComponentContext1.input(21, 0);
-                    }
-                    break;
+                if (event.type === TouchType.Down) {
+                  this.emitKeyEvent(21, 1)
+                } else if (event.type === TouchType.Up) {
+                  this.emitKeyEvent(21, 0)
                 }
               })
               .width(this.virtualKeySize)
