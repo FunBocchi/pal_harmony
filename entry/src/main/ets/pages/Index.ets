@@ -28,7 +28,7 @@ struct Index {
   private xComponentContext1: XComponentContext | undefined = undefined;
   @State XComponentWidth: number = 0;
   @State XComponentHeight: number = 0;
-  @State virtualKeySize: number = 200;
+  @State virtualKeySize: number = 60;
   context = this.getUIContext().getHostContext() as common.UIAbilityContext
   mainWindow: window.Window = this.context.windowStage.getMainWindowSync()
   resMgr = this.context.resourceManager
@@ -87,8 +87,8 @@ struct Index {
                       break;
                   }
                 })
-                .width(this.virtualKeySize + "px")
-                .height(this.virtualKeySize + "px")
+                .width(this.virtualKeySize)
+                .height(this.virtualKeySize)
               Image($rawfile('2.png'))
                 .onTouch((event: TouchEvent) => {
                   switch (event.type) {
@@ -104,8 +104,8 @@ struct Index {
                       break;
                   }
                 })
-                .width(this.virtualKeySize + "px")
-                .height(this.virtualKeySize + "px")
+                .width(this.virtualKeySize)
+                .height(this.virtualKeySize)
             }
 
             Row() {
@@ -124,8 +124,8 @@ struct Index {
                       break;
                   }
                 })
-                .width(this.virtualKeySize + "px")
-                .height(this.virtualKeySize + "px")
+                .width(this.virtualKeySize)
+                .height(this.virtualKeySize)
 
               Image($rawfile('3.png'))
                 .onTouch((event: TouchEvent) => {
@@ -142,8 +142,8 @@ struct Index {
                       break;
                   }
                 })
-                .width(this.virtualKeySize + "px")
-                .height(this.virtualKeySize + "px")
+                .width(this.virtualKeySize)
+                .height(this.virtualKeySize)
             }
           }
           .justifyContent(FlexAlign.End)
@@ -166,8 +166,8 @@ struct Index {
                     break;
                 }
               })
-              .width(this.virtualKeySize + "px")
-              .height(this.virtualKeySize + "px")
+              .width(this.virtualKeySize)
+              .height(this.virtualKeySize)
             Image($rawfile('22.png'))
               .onTouch((event: TouchEvent) => {
                 switch (event.type) {
@@ -183,8 +183,8 @@ struct Index {
                     break;
                 }
               })
-              .width(this.virtualKeySize + "px")
-              .height(this.virtualKeySize + "px")
+              .width(this.virtualKeySize)
+              .height(this.virtualKeySize)
           }
           .justifyContent(FlexAlign.End)
           .alignItems(HorizontalAlign.End)
