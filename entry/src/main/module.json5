@@ -17,19 +17,11 @@
         "name": "EntryAbility",
         "srcEntry": "./ets/entryability/EntryAbility.ets",
         "description": "$string:EntryAbility_desc",
-        "orientation": "auto_rotation_landscape",
-        //横屏，反向横屏
+        "orientation": "auto_rotation_landscape",//横屏，反向横屏
+        "preferMultiWindowOrientation": "landscape",
         "icon": "$media:xj",
-        //        "supportWindowMode": [
-        //          "floating"
-        //        ],
-        "minWindowWidth": 1080,
-        // 固定宽度
-        "maxWindowWidth": 1080,
-        // 与最小值相同实现固定
-        "minWindowHeight": 720,
-        // 固定高度
-        "maxWindowHeight": 720,
+        "minWindowWidth": 320,//设置最小尺寸
+        "minWindowHeight": 300,//设置最小尺寸防止显示异常
         "label": "$string:EntryAbility_label",
         "startWindowIcon": "$media:xj",
         "startWindowBackground": "$color:start_window_background",
