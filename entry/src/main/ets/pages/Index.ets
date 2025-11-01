@@ -25,13 +25,14 @@ import { deviceInfo } from '@kit.BasicServicesKit';
 @Entry
 @Component
 struct Index {
-  private xComponentContext1: XComponentContext | undefined = undefined;
-  @State XComponentWidth: number = 0;
-  @State XComponentHeight: number = 0;
-  @State virtualKeySize: number = 60;
-  context = this.getUIContext().getHostContext() as common.UIAbilityContext
-  mainWindow: window.Window = this.context.windowStage.getMainWindowSync()
-  resMgr = this.context.resourceManager
+  private xComponentContext1: XComponentContext | undefined = undefined; // XComponent 上下文
+  @State XComponentWidth: number = 0; // XComponent 宽度
+  @State XComponentHeight: number = 0; // XComponent 高度
+  @State XComponentScale: number = 1; // XComponent 缩放
+  @State virtualKeySize: number = 60; // 虚拟按键大小
+  context = this.getUIContext().getHostContext() as common.UIAbilityContext // 上下文对象
+  mainWindow: window.Window = this.context.windowStage.getMainWindowSync() // 主窗口
+  resMgr = this.context.resourceManager // 资源管理器
 
   aboutToAppear() {
     // 监听窗口大小变化事件
@@ -156,6 +157,8 @@ struct Index {
         .alignItems(VerticalAlign.Bottom)
       }
     }
+    .width('100%')
+    .height('100%')
     .backgroundImage($rawfile("00.png"))
     .backgroundImageSize(ImageSize.FILL)
     .onKeyEvent((event: KeyEvent) => {
@@ -199,6 +202,7 @@ struct Index {
 
   // 设置画布大小
   setXComponentSurfaceRect(size: Size) {
+    console.log(`窗口的大小为: ${JSON.stringify(size)}`)
     if (size.width / size.height > 1) { // 宽比高大
       this.XComponentWidth = size.height * 8 / 5;
       this.XComponentHeight = size.height;
