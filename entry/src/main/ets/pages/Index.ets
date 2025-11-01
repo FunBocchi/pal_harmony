@@ -164,29 +164,28 @@ struct Index {
     .onKeyEvent((event: KeyEvent) => {
       // 通过 keyCode 映射具体按键
       switch (event.keyCode) {
+        case KeyCode.KEYCODE_SPACE: // 空格键
         case KeyCode.KEYCODE_ENTER: // 回车键
           this.emitKeyEvent(20, event.type === KeyType.Down ? 1 : 0);
           break;
+        case KeyCode.KEYCODE_S:
         case KeyCode.KEYCODE_DPAD_DOWN: // 下
           this.emitKeyEvent(11, event.type === KeyType.Down ? 1 : 0);
           break;
+        case KeyCode.KEYCODE_W:
         case KeyCode.KEYCODE_DPAD_UP: // 上
           this.emitKeyEvent(10, event.type === KeyType.Down ? 1 : 0);
           break;
+        case KeyCode.KEYCODE_A:
         case KeyCode.KEYCODE_DPAD_LEFT: // 左
           this.emitKeyEvent(12, event.type === KeyType.Down ? 1 : 0);
           break;
+        case KeyCode.KEYCODE_D:
         case KeyCode.KEYCODE_DPAD_RIGHT: // 右
           this.emitKeyEvent(13, event.type === KeyType.Down ? 1 : 0);
           break;
-        case KeyCode.KEYCODE_SPACE: // 空格键
-          this.emitKeyEvent(20, event.type === KeyType.Down ? 1 : 0);
-          break;
         case KeyCode.KEYCODE_ESCAPE: // 取消
           this.emitKeyEvent(21, event.type === KeyType.Down ? 1 : 0);
-          break;
-        case KeyCode.KEYCODE_A: // 围攻
-          console.log('KEYCODE_A');
           break;
       }
     })
