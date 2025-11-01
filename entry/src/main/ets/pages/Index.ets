@@ -81,6 +81,7 @@ struct Index {
                 })
                 .width(this.virtualKeySize)
                 .height(this.virtualKeySize)
+                .hitTestBehavior(HitTestMode.Block)
               Image($r('app.media.arrowTopRight'))
                 .onTouch((event: TouchEvent) => {
                   if (event.type === TouchType.Down) {
@@ -91,6 +92,7 @@ struct Index {
                 })
                 .width(this.virtualKeySize)
                 .height(this.virtualKeySize)
+                .hitTestBehavior(HitTestMode.Block)
             }
 
             Row({ space: 6 }) {
@@ -104,6 +106,7 @@ struct Index {
                 })
                 .width(this.virtualKeySize)
                 .height(this.virtualKeySize)
+                .hitTestBehavior(HitTestMode.Block)
 
               Image($r('app.media.arrowBottomRight'))
                 .onTouch((event: TouchEvent) => {
@@ -115,12 +118,12 @@ struct Index {
                 })
                 .width(this.virtualKeySize)
                 .height(this.virtualKeySize)
+                .hitTestBehavior(HitTestMode.Block)
             }
           }
           .justifyContent(FlexAlign.End)
           .alignItems(HorizontalAlign.Start)
           .rotate({ centerX: '50%', centerY: '50%', angle: -45 })
-
 
           Column() {
             Image($r('app.media.confirm'))
@@ -133,6 +136,7 @@ struct Index {
               })
               .width(this.virtualKeySize)
               .height(this.virtualKeySize)
+              .hitTestBehavior(HitTestMode.Block)
             Image($r('app.media.cancel'))
               .onTouch((event: TouchEvent) => {
                 if (event.type === TouchType.Down) {
@@ -143,6 +147,7 @@ struct Index {
               })
               .width(this.virtualKeySize)
               .height(this.virtualKeySize)
+              .hitTestBehavior(HitTestMode.Block)
           }
           .justifyContent(FlexAlign.End)
           .alignItems(HorizontalAlign.End)
