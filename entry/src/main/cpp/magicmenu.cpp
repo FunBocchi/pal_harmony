@@ -93,7 +93,7 @@ uint16_t PAL_MagicSelectionMenuUpdate(void) {
         //
         // Draw the magic description.
         //
-        if (d != NULL) {
+        if (d != NULL) {      
             k = 3;
             strcpy(szDesc, d);
             d = szDesc;
@@ -103,15 +103,12 @@ uint16_t PAL_MagicSelectionMenuUpdate(void) {
                 if (next != NULL) {
                     *next = '\0';
                     next++;
-                }
-
+                }                
                 PAL_DrawText(d, PAL_XY(100, k), DESCTEXT_COLOR, true, false);
                 k += 16;
-
                 if (next == NULL) {
                     break;
                 }
-
                 d = next;
             }
         }
