@@ -24,7 +24,7 @@ export default class EntryAbility extends UIAbility {
       const deviceType = deviceInfo.deviceType
       if (canIUse('SystemCapability.Window.SessionManager')) {
         if (deviceType === '2in1') {
-          // win.maximize(window.MaximizePresentation.ENTER_IMMERSIVE_DISABLE_TITLE_AND_DOCK_HOVER)
+          win.maximize(window.MaximizePresentation.ENTER_IMMERSIVE_DISABLE_TITLE_AND_DOCK_HOVER)
         } else if (deviceType === 'phone' || deviceType === 'tablet') {
           win.setWindowLayoutFullScreen(true)
           win.setSpecificSystemBarEnabled('status', false)
