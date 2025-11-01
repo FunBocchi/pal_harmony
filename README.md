@@ -6,5 +6,4 @@
 #### 软件架构
 1、参考native-progress-notify-master项目，进行创建多线程
 2、参考DisplaySync项目进行图像输出
-#### 存在问题
-1、仙术技能解释存在乱码。
+
