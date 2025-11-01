@@ -25,12 +25,10 @@ import { deviceInfo } from '@kit.BasicServicesKit';
 @Entry
 @Component
 struct Index {
-  private readonly xComponentOriginSize: Size = { width: 1280, height: 800 }; // 记录 XComponent 原始大小
-  private xComponentContext1: XComponentContext | undefined = undefined; // XComponent 上下文
-  @State XComponentWidth: number = 0; // XComponent 宽度
-  @State XComponentHeight: number = 0; // XComponent 高度
-  @State XComponentScale: number = 1; // XComponent 缩放
+  @State XComponentScale: number = 1; // XComponent 缩放比例
   @State virtualKeySize: number = 60; // 虚拟按键大小
+  private readonly xComponentOriginSize: Size = { width: 1280, height: 800 }; // 记录 XComponent 原始大小
+  private xComponentContext: XComponentContext | undefined = undefined; // XComponent 上下文
   private context = this.getUIContext().getHostContext() as common.UIAbilityContext; // 上下文对象
   private mainWindow: window.Window = this.context.windowStage.getMainWindowSync(); // 主窗口
   private resMgr = this.context.resourceManager; // 资源管理器
@@ -59,14 +57,14 @@ struct Index {
           const rect = this.mainWindow.getWindowProperties().windowRect
           this.setXComponentSurfaceRect(rect)
           // 设置资源管理器和沙箱地址
-          this.xComponentContext1 = xComponentContext as XComponentContext;
+          this.xComponentContext = xComponentContext as XComponentContext;
           let sandboxPath = this.context.filesDir;
-          this.xComponentContext1?.register(this.resMgr, sandboxPath);
+          this.xComponentContext?.register(this.resMgr, sandboxPath);
           // 开始渲染游戏
           testNapi.startGame();
         })
-        .width("1280px")
-        .height("800px")
+        .width(`${this.xComponentOriginSize.width}px`)
+        .height(`${this.xComponentOriginSize.height}px`)
         .scale({ x: this.XComponentScale, y: this.XComponentScale })
       // 虚拟键盘, 只在手机和平板设备进行显示
       if (deviceInfo.deviceType === 'phone' || deviceInfo.deviceType === 'tablet') {
@@ -193,7 +191,7 @@ struct Index {
 
   // 按键触发
   emitKeyEvent(key: number, isDown: 0 | 1) {
-    this.xComponentContext1?.input(key, isDown);
+    this.xComponentContext?.input(key, isDown);
   }
 
   // 设置画布大小
