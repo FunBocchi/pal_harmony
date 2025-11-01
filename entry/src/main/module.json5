@@ -25,6 +25,8 @@
         "exported": true,
         "orientation": "auto_rotation_landscape",
         "preferMultiWindowOrientation": "landscape",
+        "minWindowWidth": 400,
+        "minWindowHeight": 290,
         "skills": [
           {
             "entities": [

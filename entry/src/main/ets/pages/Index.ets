@@ -56,6 +56,8 @@ struct Index {
       })
         .onLoad((xComponentContext) => {
           // 加载完成，设置默认窗口大小
+          const avoidArea = this.mainWindow.getWindowAvoidArea(window.AvoidAreaType.TYPE_SYSTEM)
+          console.log(`窗口的大小为" ${JSON.stringify(avoidArea)}`)
           const rect = this.mainWindow.getWindowProperties().windowRect
           this.setXComponentSurfaceRect(rect)
           // 设置资源管理器和沙箱地址
