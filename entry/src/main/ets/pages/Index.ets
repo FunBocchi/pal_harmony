@@ -56,8 +56,6 @@ struct Index {
       })
         .onLoad((xComponentContext) => {
           // 加载完成，设置默认窗口大小
-          const avoidArea = this.mainWindow.getWindowAvoidArea(window.AvoidAreaType.TYPE_SYSTEM)
-          console.log(`窗口的大小为" ${JSON.stringify(avoidArea)}`)
           const rect = this.mainWindow.getWindowProperties().windowRect
           this.setXComponentSurfaceRect(rect)
           // 设置资源管理器和沙箱地址
@@ -164,35 +162,32 @@ struct Index {
     .backgroundImage($rawfile("00.png"))
     .backgroundImageSize(ImageSize.FILL)
     .onKeyEvent((event: KeyEvent) => {
-      // 判断按键按下事件
-      if (event.type === KeyType.Down) {
-        // 通过 keyCode 映射具体按键
-        switch (event.keyCode) {
-          case KeyCode.KEYCODE_ENTER: // 回车键
-            this.emitKeyEvent(20, event.type === KeyType.Down ? 1 : 0);
-            break;
-          case KeyCode.KEYCODE_DPAD_DOWN: // 下
-            this.emitKeyEvent(11, event.type === KeyType.Down ? 1 : 0);
-            break;
-          case KeyCode.KEYCODE_DPAD_UP: // 上
-            this.emitKeyEvent(10, event.type === KeyType.Down ? 1 : 0);
-            break;
-          case KeyCode.KEYCODE_DPAD_LEFT: // 左
-            this.emitKeyEvent(12, event.type === KeyType.Down ? 1 : 0);
-            break;
-          case KeyCode.KEYCODE_DPAD_RIGHT: // 右
-            this.emitKeyEvent(13, event.type === KeyType.Down ? 1 : 0);
-            break;
-          case KeyCode.KEYCODE_SPACE: // 空格键
-            this.emitKeyEvent(20, event.type === KeyType.Down ? 1 : 0);
-            break;
-          case KeyCode.KEYCODE_ESCAPE: // 取消
-            this.emitKeyEvent(21, event.type === KeyType.Down ? 1 : 0);
-            break;
-          case KeyCode.KEYCODE_A: // 围攻
-            console.log('KEYCODE_A');
-            break;
-        }
+      // 通过 keyCode 映射具体按键
+      switch (event.keyCode) {
+        case KeyCode.KEYCODE_ENTER: // 回车键
+          this.emitKeyEvent(20, event.type === KeyType.Down ? 1 : 0);
+          break;
+        case KeyCode.KEYCODE_DPAD_DOWN: // 下
+          this.emitKeyEvent(11, event.type === KeyType.Down ? 1 : 0);
+          break;
+        case KeyCode.KEYCODE_DPAD_UP: // 上
+          this.emitKeyEvent(10, event.type === KeyType.Down ? 1 : 0);
+          break;
+        case KeyCode.KEYCODE_DPAD_LEFT: // 左
+          this.emitKeyEvent(12, event.type === KeyType.Down ? 1 : 0);
+          break;
+        case KeyCode.KEYCODE_DPAD_RIGHT: // 右
+          this.emitKeyEvent(13, event.type === KeyType.Down ? 1 : 0);
+          break;
+        case KeyCode.KEYCODE_SPACE: // 空格键
+          this.emitKeyEvent(20, event.type === KeyType.Down ? 1 : 0);
+          break;
+        case KeyCode.KEYCODE_ESCAPE: // 取消
+          this.emitKeyEvent(21, event.type === KeyType.Down ? 1 : 0);
+          break;
+        case KeyCode.KEYCODE_A: // 围攻
+          console.log('KEYCODE_A');
+          break;
       }
     })
   }
