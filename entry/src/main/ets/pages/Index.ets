@@ -71,7 +71,7 @@ struct Index {
         Row() {
           Column({ space: 6 }) {
             Row({ space: 6 }) {
-              Image($rawfile('1.png'))
+              Image($r('app.media.arrowTopLeft'))
                 .onTouch((event: TouchEvent) => {
                   if (event.type === TouchType.Down) {
                     this.emitKeyEvent(12, 1)
@@ -81,7 +81,7 @@ struct Index {
                 })
                 .width(this.virtualKeySize)
                 .height(this.virtualKeySize)
-              Image($rawfile('2.png'))
+              Image($r('app.media.arrowTopRight'))
                 .onTouch((event: TouchEvent) => {
                   if (event.type === TouchType.Down) {
                     this.emitKeyEvent(10, 1)
@@ -94,7 +94,7 @@ struct Index {
             }
 
             Row({ space: 6 }) {
-              Image($rawfile('4.png'))
+              Image($r('app.media.arrowBottomLeft'))
                 .onTouch((event: TouchEvent) => {
                   if (event.type === TouchType.Down) {
                     this.emitKeyEvent(11, 1)
@@ -105,7 +105,7 @@ struct Index {
                 .width(this.virtualKeySize)
                 .height(this.virtualKeySize)
 
-              Image($rawfile('3.png'))
+              Image($r('app.media.arrowBottomRight'))
                 .onTouch((event: TouchEvent) => {
                   if (event.type === TouchType.Down) {
                     this.emitKeyEvent(13, 1)
@@ -123,7 +123,7 @@ struct Index {
 
 
           Column() {
-            Image($rawfile('21.png'))
+            Image($r('app.media.confirm'))
               .onTouch((event: TouchEvent) => {
                 if (event.type === TouchType.Down) {
                   this.emitKeyEvent(20, 1)
@@ -133,7 +133,7 @@ struct Index {
               })
               .width(this.virtualKeySize)
               .height(this.virtualKeySize)
-            Image($rawfile('22.png'))
+            Image($r('app.media.cancel'))
               .onTouch((event: TouchEvent) => {
                 if (event.type === TouchType.Down) {
                   this.emitKeyEvent(21, 1)
@@ -157,7 +157,7 @@ struct Index {
     }
     .width('100%')
     .height('100%')
-    .backgroundImage($rawfile("00.png"))
+    .backgroundImage($r('app.media.gameBackgroundImage'))
     .backgroundImageSize(ImageSize.FILL)
     .onKeyEvent((event: KeyEvent) => {
       // 通过 keyCode 映射具体按键
