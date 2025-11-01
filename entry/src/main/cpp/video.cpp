@@ -32,8 +32,8 @@ static unsigned short g_wShakeTime = 0;
 static unsigned short g_wShakeLevel = 0;
 
 // Initial screen size
-static unsigned short g_wInitialWidth = 640;
-static unsigned short g_wInitialHeight = 400;
+static unsigned short g_wInitialWidth = 320;
+static unsigned short g_wInitialHeight = 200;
 
 volatile bool g_bRenderPaused = false;
 //20251013 朝闻验证通过
@@ -180,8 +180,8 @@ void VIDEO_UpdateScreen(const SDL_Rect *lpRect) {
 --*/
 int VIDEO_Init(unsigned short wScreenWidth, unsigned short wScreenHeight, bool fFullScreen) {
     SDL_Surface *overlay;
-    g_wInitialWidth = wScreenWidth;
-    g_wInitialHeight = wScreenHeight;
+//    g_wInitialWidth = wScreenWidth;
+//    g_wInitialHeight = wScreenHeight;
     //
     // Create the screen buffer and the backup screen buffer.
     //
