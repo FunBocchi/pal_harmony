@@ -188,11 +188,6 @@ void SampleXComponent::DisPlay() {
     }
 
     uint32_t *tmp = tmp_face_buf;
-//    for (uint32_t y = 0; y < height_; y++) {
-//        for (uint32_t x = 0; x < width_; x++) {
-//            *pixel++ = *tmp++;
-//        }
-//    }
     for (uint32_t y = 0; y < height_; y++) {
         for (uint32_t x = 0; x < bufferHandle_->stride / 4; x++) {
             pixel[x + y * bufferHandle_->stride / 4] = tmp[x + y * width_];
@@ -285,12 +280,8 @@ napi_value SampleXComponent::NapiRegister(napi_env env, napi_callback_info info)
 
         // [EndExclude display_sync_napi_register]
         render->RegisterOnFrameCallback(nativeXComponent);
-//        init_8(320, 200);
-//        init_8(320, 200);
-//        init_8(render->GetWidth(), render->GetHeight());
         window_width = render->GetWidth();
         window_height = render->GetHeight();
-        SAMPLE_LOGI("init_main()   开始！");
         init_main();
 
         // [StartExclude display_sync_napi_register]

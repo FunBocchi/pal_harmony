@@ -26,7 +26,7 @@ void init_main() {
 }
 
 void tall_main() {
-    SAMPLE_LOGI("帧刷新开始");
+//    SAMPLE_LOGI("帧刷新开始");
     VIDEO_UpdateScreen(NULL);
 }
 // 原版初始化函数

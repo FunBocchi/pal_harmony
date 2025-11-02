@@ -325,7 +325,7 @@ PAL_CreateSingleLineBox(uint32_t pos, int nLen, bool fSaveScreen) {
     return lpBox;
 }
 
-/*++
+/*++ 已验证 2025-10-18 朝闻
 目的：
 删除一个框并恢复屏幕的已保存部分。
 参数：
@@ -351,15 +351,6 @@ void PAL_DeleteBox(LPBOX lpBox) {
     rect.y = PAL_Y(lpBox->pos);
     rect.w = lpBox->wWidth;
     rect.h = lpBox->wHeight;
-//    SAMPLE_LOGI("测试1 rect dstrectReal->x %{public}d   dstrectReal->y %{public}d "
-//                "dstrectReal->w %{public}d   dstrectReal->h %{public}d",
-//                rect.x, rect.y, rect.w, rect.h);
-//    SAMPLE_LOGI("测试2 rect dstrectReal->x %{public}d   dstrectReal->y %{public}d "
-//                "dstrectReal->w %{public}d   dstrectReal->h %{public}d",
-//                lpBox->lpSavedArea->rect.x, lpBox->lpSavedArea->rect.y, lpBox->lpSavedArea->rect.w,
-//                lpBox->lpSavedArea->rect.h);
-
-//    SAMPLE_LOGI("save>gpScreen SDL_BlitSurface ");
     SDL_BlitSurface(lpBox->lpSavedArea, NULL, gpScreen, &rect);
 
     //
