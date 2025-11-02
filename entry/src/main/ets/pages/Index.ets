@@ -74,9 +74,9 @@ struct Index {
               Image($r('app.media.arrowTopLeft'))
                 .onTouch((event: TouchEvent) => {
                   if (event.type === TouchType.Down) {
-                    this.emitKeyEvent(PAL_KEY.kKeyLeft, 1)
+                    this.emitKeyEvent(PAL_KEY.kKeyLeft, true)
                   } else if (event.type === TouchType.Up) {
-                    this.emitKeyEvent(PAL_KEY.kKeyLeft, 0)
+                    this.emitKeyEvent(PAL_KEY.kKeyLeft, false)
                   }
                 })
                 .width(this.virtualKeySize)
@@ -85,9 +85,9 @@ struct Index {
               Image($r('app.media.arrowTopRight'))
                 .onTouch((event: TouchEvent) => {
                   if (event.type === TouchType.Down) {
-                    this.emitKeyEvent(PAL_KEY.kKeyUp, 1)
+                    this.emitKeyEvent(PAL_KEY.kKeyUp, true)
                   } else if (event.type === TouchType.Up) {
-                    this.emitKeyEvent(PAL_KEY.kKeyUp, 0)
+                    this.emitKeyEvent(PAL_KEY.kKeyUp, false)
                   }
                 })
                 .width(this.virtualKeySize)
@@ -99,9 +99,9 @@ struct Index {
               Image($r('app.media.arrowBottomLeft'))
                 .onTouch((event: TouchEvent) => {
                   if (event.type === TouchType.Down) {
-                    this.emitKeyEvent(PAL_KEY.kKeyDown, 1)
+                    this.emitKeyEvent(PAL_KEY.kKeyDown, true)
                   } else if (event.type === TouchType.Up) {
-                    this.emitKeyEvent(PAL_KEY.kKeyDown, 0)
+                    this.emitKeyEvent(PAL_KEY.kKeyDown, false)
                   }
                 })
                 .width(this.virtualKeySize)
@@ -111,9 +111,9 @@ struct Index {
               Image($r('app.media.arrowBottomRight'))
                 .onTouch((event: TouchEvent) => {
                   if (event.type === TouchType.Down) {
-                    this.emitKeyEvent(PAL_KEY.kKeyRight, 1)
+                    this.emitKeyEvent(PAL_KEY.kKeyRight, true)
                   } else if (event.type === TouchType.Up) {
-                    this.emitKeyEvent(PAL_KEY.kKeyRight, 0)
+                    this.emitKeyEvent(PAL_KEY.kKeyRight, false)
                   }
                 })
                 .width(this.virtualKeySize)
@@ -129,9 +129,9 @@ struct Index {
             Image($r('app.media.confirm'))
               .onTouch((event: TouchEvent) => {
                 if (event.type === TouchType.Down) {
-                  this.emitKeyEvent(PAL_KEY.kKeySearch, 1)
+                  this.emitKeyEvent(PAL_KEY.kKeySearch, true)
                 } else if (event.type === TouchType.Up) {
-                  this.emitKeyEvent(PAL_KEY.kKeySearch, 0)
+                  this.emitKeyEvent(PAL_KEY.kKeySearch, false)
                 }
               })
               .width(this.virtualKeySize)
@@ -140,9 +140,9 @@ struct Index {
             Image($r('app.media.cancel'))
               .onTouch((event: TouchEvent) => {
                 if (event.type === TouchType.Down) {
-                  this.emitKeyEvent(PAL_KEY.kKeyMenu, 1)
+                  this.emitKeyEvent(PAL_KEY.kKeyMenu, true)
                 } else if (event.type === TouchType.Up) {
-                  this.emitKeyEvent(PAL_KEY.kKeyMenu, 0)
+                  this.emitKeyEvent(PAL_KEY.kKeyMenu, false)
                 }
               })
               .width(this.virtualKeySize)

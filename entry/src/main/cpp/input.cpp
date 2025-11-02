@@ -14,9 +14,9 @@ uv_mutex_t key_mutex;
 
 volatile PALINPUTSTATE g_InputState;
 
-void input_(int keyCode, int isDown) {
+void input_(int keyCode, bool isPress) {
     uv_mutex_lock(&key_mutex);
-    if (isDown == 1) {
+    if (isPress == 1) {
         switch (keyCode) {
         case kKeyUp: // 上
             if (gpGlobals->fInBattle || g_InputState.dir != kDirNorth) {
@@ -56,7 +56,7 @@ void input_(int keyCode, int isDown) {
             break;
         }
     }
-    if (isDown == 0) {
+    if (isPress == 0) {
         g_InputState.dir = kDirUnknown;
         g_InputState.prevdir = kDirUnknown;
     }
