@@ -178,6 +178,7 @@ struct Index {
         case KeyCode.KEYCODE_DPAD_RIGHT: // 右
           this.emitKeyEvent(PAL_KEY.kKeyRight, event.type === KeyType.Down);
           break;
+        case KeyCode.KEYCODE_ENTER:
         case KeyCode.KEYCODE_SPACE: // 调查、对话
           this.emitKeyEvent(PAL_KEY.kKeySearch, event.type === KeyType.Down);
           break;
