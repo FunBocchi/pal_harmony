@@ -318,8 +318,8 @@ napi_value SampleXComponent::input(napi_env env, napi_callback_info info) {
     int value0;
     napi_get_value_int32(env, args[0], &value0);
 
-    int value1;
-    napi_get_value_int32(env, args[1], &value1);
+    bool  value1;
+    napi_get_value_bool(env, args[1], &value1);
     // 传递给输入函数
     input_(value0, value1);
 
