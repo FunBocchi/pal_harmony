@@ -179,12 +179,12 @@ PAL_LoadObjectDesc(const char *lpszFileName) {
     if (fp == NULL) {
         return NULL;
     }
-    
+
     long fileSize = OH_ResourceManager_GetRawFileSize(fp);
     int bufIndex = 0; // 当前 buf 中写入位置
-    
+    char ch;
     for (int i = 0; i < fileSize; i++) {
-        char ch;
+
         // 一次读一个字节到临时变量
         if (OH_ResourceManager_ReadRawFile(fp, &ch, 1) != 1) {
             break; // 读取出错，提前退出
@@ -204,21 +204,21 @@ PAL_LoadObjectDesc(const char *lpszFileName) {
             }
             *p = '\0';
             p++; // 指向 '=' 后的内容
-            
+
             pNew = (tagOBJECTDESC *)UTIL_calloc(1, sizeof(OBJECTDESC));
             sscanf(buf, "%x", &i_);
             pNew->wObjectID = i_;
-            
+
             pNew->lpDesc = (char *)UTIL_calloc(1, strlen(p) + 1);
             strcpy(pNew->lpDesc, p);
-            
+
             pNew->next = lpDesc;
             lpDesc = pNew;
             // 开始下一个行
             bufIndex = 0;
         }
     }
-    
+
     // 处理文件末尾没有 \n 的最后一行
     if (bufIndex > 0) {
         buf[bufIndex] = '\0';
