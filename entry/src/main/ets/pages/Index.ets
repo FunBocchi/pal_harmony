@@ -185,6 +185,36 @@ struct Index {
         case KeyCode.KEYCODE_ESCAPE: // 菜单、取消
           this.emitKeyEvent(PAL_KEY.kKeyMenu, event.type === KeyType.Down);
           break;
+        case KeyCode.KEYCODE_D: // 自动防御
+          this.emitKeyEvent(PAL_KEY.kKeyDefend, event.type === KeyType.Down);
+          break;
+        case KeyCode.KEYCODE_R: // 重复上一回合的动作
+          this.emitKeyEvent(PAL_KEY.kKeyRepeat, event.type === KeyType.Down);
+          break;
+        case KeyCode.KEYCODE_F: // 自动使用最强的法术攻击（如果真气不足则采用一般攻击）
+          this.emitKeyEvent(PAL_KEY.kKeyForce, event.type === KeyType.Down);
+          break;
+        case KeyCode.KEYCODE_A: // 全员围攻（取消按ESC）
+          this.emitKeyEvent(PAL_KEY.kKeyAuto, event.type === KeyType.Down);
+          break;
+        case KeyCode.KEYCODE_S: // 查看全员状态
+          this.emitKeyEvent(PAL_KEY.kKeyStatus, event.type === KeyType.Down);
+          break;
+        case KeyCode.KEYCODE_W: // 投掷/使用装备
+          this.emitKeyEvent(PAL_KEY.kKeyThrowItem, event.type === KeyType.Down);
+          break;
+        case KeyCode.KEYCODE_E: // 使用道具（如果道具不足则自动防御）
+          this.emitKeyEvent(PAL_KEY.kKeyUseItem, event.type === KeyType.Down);
+          break;
+        case KeyCode.KEYCODE_Q: // 该回合全员逃跑/退出游戏
+          this.emitKeyEvent(PAL_KEY.kKeyFlee, event.type === KeyType.Down);
+          break;
+        case KeyCode.KEYCODE_PAGE_UP: // 上一页
+          this.emitKeyEvent(PAL_KEY.kKeyPgUp, event.type === KeyType.Down);
+          break;
+        case KeyCode.KEYCODE_PAGE_DOWN: // 下一页
+          this.emitKeyEvent(PAL_KEY.kKeyPgDn, event.type === KeyType.Down);
+          break;
       }
     })
   }
