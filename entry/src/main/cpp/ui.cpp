@@ -168,78 +168,126 @@ PAL_CreateBox(uint32_t pos, int nRows, int nColumns, int iStyle, bool fSaveScree
 返回值：
 指向已加载数据的指针，采用链表形式。如果无法加载，则为NULL。
 --*/
+// LPOBJECTDESC
+// PAL_LoadObjectDesc(const char *lpszFileName) {
+//     RawFile *fp;
+//     char buf[512];
+//     char *p = NULL;
+//     tagOBJECTDESC *lpDesc = NULL, *pNew = NULL;
+//     unsigned int i_;
+//     fp = OH_ResourceManager_OpenRawFile(mNativeResMgr, lpszFileName);
+//     if (fp == NULL) {
+//         return NULL;
+//     }
+//
+//     long fileSize = OH_ResourceManager_GetRawFileSize(fp);
+//     int bufIndex = 0; // 当前 buf 中写入位置
+//     char ch;
+//     for (int i = 0; i < fileSize; i++) {
+//
+//         // 一次读一个字节到临时变量
+//         if (OH_ResourceManager_ReadRawFile(fp, &ch, 1) != 1) {
+//             break; // 读取出错，提前退出
+//         }
+//         if (ch != '\n') {
+//             if (bufIndex < sizeof(buf) - 1) {
+//                 buf[bufIndex++] = ch;
+//             }
+//         } else {
+//             // 遇到换行，结束当前行：添加 \0
+//             buf[bufIndex] = '\0';
+//             // 查找 '='
+//             p = strchr(buf, '=');
+//             if (p == NULL) {
+//                 bufIndex = 0; // 清空缓冲区，继续下一行
+//                 continue;
+//             }
+//             *p = '\0';
+//             p++; // 指向 '=' 后的内容
+//
+//             pNew = (tagOBJECTDESC *)UTIL_calloc(1, sizeof(OBJECTDESC));
+//             sscanf(buf, "%x", &i_);
+//             pNew->wObjectID = i_;
+//
+//             pNew->lpDesc = (char *)UTIL_calloc(1, strlen(p) + 1);
+//             strcpy(pNew->lpDesc, p);
+//
+//             pNew->next = lpDesc;
+//             lpDesc = pNew;
+//             // 开始下一个行
+//             bufIndex = 0;
+//         }
+//     }
+//
+//     // 处理文件末尾没有 \n 的最后一行
+//     if (bufIndex > 0) {
+//         buf[bufIndex] = '\0';
+//         p = strchr(buf, '=');
+//         if (p != NULL) {
+//             *p = '\0';
+//             p++;
+//             pNew = (tagOBJECTDESC *)UTIL_calloc(1, sizeof(OBJECTDESC));
+//             if (sscanf(buf, "%x", &i_) == 1) {
+//                 pNew->wObjectID = i_;
+//                 pNew->lpDesc = (char *)UTIL_calloc(1, strlen(p) + 1);
+//                 strcpy(pNew->lpDesc, p);
+//                 pNew->next = lpDesc;
+//                 lpDesc = pNew;
+//             }
+//         }
+//     }
+//
+//     OH_ResourceManager_CloseRawFile(fp);
+//     return lpDesc;
+// }
+
+
 LPOBJECTDESC
 PAL_LoadObjectDesc(const char *lpszFileName) {
     RawFile *fp;
     char buf[512];
-    char *p = NULL;
-    tagOBJECTDESC *lpDesc = NULL, *pNew = NULL;
-    unsigned int i_;
+    char *p;
+    LPOBJECTDESC lpDesc = NULL, pNew = NULL;
+    unsigned int i;
     fp = OH_ResourceManager_OpenRawFile(mNativeResMgr, lpszFileName);
+//    fp = fopen(lpszFileName);
+
     if (fp == NULL) {
         return NULL;
     }
 
-    long fileSize = OH_ResourceManager_GetRawFileSize(fp);
-    int bufIndex = 0; // 当前 buf 中写入位置
-    char ch;
-    for (int i = 0; i < fileSize; i++) {
-
-        // 一次读一个字节到临时变量
-        if (OH_ResourceManager_ReadRawFile(fp, &ch, 1) != 1) {
-            break; // 读取出错，提前退出
-        }
-        if (ch != '\n') {
-            if (bufIndex < sizeof(buf) - 1) {
-                buf[bufIndex++] = ch;
-            }
-        } else {
-            // 遇到换行，结束当前行：添加 \0
-            buf[bufIndex] = '\0';
-            // 查找 '='
-            p = strchr(buf, '=');
-            if (p == NULL) {
-                bufIndex = 0; // 清空缓冲区，继续下一行
-                continue;
-            }
-            *p = '\0';
-            p++; // 指向 '=' 后的内容
-
-            pNew = (tagOBJECTDESC *)UTIL_calloc(1, sizeof(OBJECTDESC));
-            sscanf(buf, "%x", &i_);
-            pNew->wObjectID = i_;
-
-            pNew->lpDesc = (char *)UTIL_calloc(1, strlen(p) + 1);
-            strcpy(pNew->lpDesc, p);
-
-            pNew->next = lpDesc;
-            lpDesc = pNew;
-            // 开始下一个行
-            bufIndex = 0;
-        }
-    }
-
-    // 处理文件末尾没有 \n 的最后一行
-    if (bufIndex > 0) {
-        buf[bufIndex] = '\0';
+    //
+    // Load the description data
+    //
+    while (fgets(buf, 512, fp) != NULL) {
         p = strchr(buf, '=');
-        if (p != NULL) {
-            *p = '\0';
-            p++;
-            pNew = (tagOBJECTDESC *)UTIL_calloc(1, sizeof(OBJECTDESC));
-            if (sscanf(buf, "%x", &i_) == 1) {
-                pNew->wObjectID = i_;
-                pNew->lpDesc = (char *)UTIL_calloc(1, strlen(p) + 1);
-                strcpy(pNew->lpDesc, p);
-                pNew->next = lpDesc;
-                lpDesc = pNew;
-            }
+        if (p == NULL) {
+            continue;
         }
+
+        *p = '\0';
+        p++;
+
+        pNew = (LPOBJECTDESC)UTIL_calloc(1, sizeof(OBJECTDESC));
+
+        sscanf(buf, "%x", &i);
+        pNew->wObjectID = i;
+
+#ifdef USE_STRCPY_INSTEAD_OF_STRDUP
+        pNew->lpDesc = (char *)UTIL_calloc(1, strlen(p) + 1);
+        strcpy(pNew->lpDesc, p);
+#else
+        pNew->lpDesc = strdup(p);
+#endif
+
+        pNew->next = lpDesc;
+        lpDesc = pNew;
     }
 
-    OH_ResourceManager_CloseRawFile(fp);
+    fclose(fp);
     return lpDesc;
 }
+
 
 /*++ 已验证 2025-10-18 朝闻
 目的：

@@ -44,5 +44,6 @@ int test_write_file(int filename);
 char *va(const char *format, ...);
 void SDL_Delay(int i);
 void UTIL_Delay(unsigned int ms);
+char *fgets(char *buf, int size, RawFile *fp);
 uint32_t SDL_GetTicks();
 #endif // PAL_HARMONY_1_UTIL_H

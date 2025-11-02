@@ -510,6 +510,7 @@ void PAL_DialogWaitForKey(void) {
     g_TextLib.fUserSkip = false;
 }
 
+
 int PAL_New_InitNewText(void) {
     RawFile *fpMsg, *fpWord;
     int i;
@@ -529,10 +530,9 @@ int PAL_New_InitNewText(void) {
     //
     // See how many words we have
     //
-//    fseek(fpWord, 0, SEEK_END);
-//    i = ftell(fpWord);
+//	fseek(fpWord, 0, SEEK_END);
+//	i = ftell(fpWord);
     i = OH_ResourceManager_GetRawFileSize(fpWord);
-
     //
     // Each word has 10 bytes
     //
@@ -563,64 +563,30 @@ int PAL_New_InitNewText(void) {
     //
     // Load the description data
     //
-    char *tmp = buf;
-    int filelong = OH_ResourceManager_GetRawFileSize(fpMsg);
-    for (int i = 0; i < filelong; i++) {
-        OH_ResourceManager_ReadRawFile(fpMsg, tmp, 1);
-        if (*tmp != '\n') {
-            tmp++;
+    while (fgets(buf, 512, fpMsg) != NULL) {
+        // 查找字符串s中首次出现字符c的位置。
+        p = strchr(buf, '\r');
+        if (p == NULL) {
+            continue;
+        }
+        *p = '\0';
+
+        if (strlen(buf) == 0) {
+            continue;
+        }
+
+        node = (OBJECTNEWMSG *)UTIL_calloc(1, sizeof(OBJECTNEWMSG));
+        node->lpMsg = (char *)UTIL_calloc(1, strlen(buf) + 1);
+        strcpy(node->lpMsg, buf);
+
+        if (head == NULL) {
+            head = node;
+            lp = head;
         } else {
-            // 查找字符串s中首次出现字符c的位置。
-            p = strchr(buf, '\r');
-            if (p == NULL) {
-//                tmp = buf;
-                continue;
-            }
-            *p = '\0';
-
-            if (strlen(buf) == 0) {
-                continue;
-            }
-
-            node = (OBJECTNEWMSG *)UTIL_calloc(1, sizeof(OBJECTNEWMSG));
-            node->lpMsg = (char *)UTIL_calloc(1, strlen(buf) + 1);
-            strcpy(node->lpMsg, buf);
-
-            if (head == NULL) {
-                head = node;
-                lp = head;
-            } else {
-                lp->next = node;
-                lp = lp->next;
-            }
+            lp->next = node;
+            lp = lp->next;
         }
     }
-
-
-//    while (fgets(buf, 512, fpMsg) != NULL) {
-//        // 查找字符串s中首次出现字符c的位置。
-//        p = strchr(buf, '\r');
-//        if (p == NULL) {
-//            continue;
-//        }
-//        *p = '\0';
-//
-//        if (strlen(buf) == 0) {
-//            continue;
-//        }
-//
-//        node = (OBJECTNEWMSG *)UTIL_calloc(1, sizeof(OBJECTNEWMSG));
-//        node->lpMsg = (char *)UTIL_calloc(1, strlen(buf) + 1);
-//        strcpy(node->lpMsg, buf);
-//
-//        if (head == NULL) {
-//            head = node;
-//            lp = head;
-//        } else {
-//            lp->next = node;
-//            lp = lp->next;
-//        }
-//    }
 
     fclose(fpMsg);
 
@@ -638,6 +604,7 @@ int PAL_New_InitNewText(void) {
 
     return 0;
 }
+
 
 void PAL_New_FreeNewText(LPOBJECTNEWMSG lpObjectNewMsg) {
     if (g_NewTextLib.lpWordBuf != NULL) {

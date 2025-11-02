@@ -41,6 +41,36 @@ void fseek(RawFile *fp, int n, int type_) { OH_ResourceManager_SeekRawFile(fp, n
 
 // fread(&uiOffset, 4, 1, fp);
 void fread(void *buf, int size_1, int size_2, RawFile *fp) { OH_ResourceManager_ReadRawFile(fp, buf, size_1 * size_2); }
+// 重构FGETS使其可以读取鸿蒙资源文件
+char *fgets(char *buf, int size, RawFile *fp) {
+    char ch;
+    int bufIndex = 0;
+    int size_ = size - 1;
+    if (fp == NULL) {
+        return NULL;
+    }
+
+    while (OH_ResourceManager_ReadRawFile(fp, &ch, 1) == 1) {
+        if (bufIndex < size_) {
+            if (ch != '\n') {
+                buf[bufIndex++] = ch;
+            } else {
+                // 遇到换行，结束当前行：添加 \0
+                buf[bufIndex] = '\0';
+                return buf;
+            }
+        } else {
+            buf[bufIndex] = '\0';
+            return buf;
+        }
+    }
+    if (bufIndex > 0) {
+        buf[bufIndex] = '\0';
+        return buf;
+    } else {
+        return NULL;
+    }
+}
 
 
 /*++
