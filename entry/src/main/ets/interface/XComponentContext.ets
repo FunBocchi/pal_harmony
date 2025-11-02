@@ -14,11 +14,12 @@
  */
 // [Start display_sync_export_interface_xcomponent_context]
 import { resourceManager } from "@kit.LocalizationKit";
+import { PAL_KEY  } from '../constants/PalKey'
 
 export default interface XComponentContext {
   register(resmgr: resourceManager.ResourceManager, filedir: string): void;
 
-  input(a: number, b: number): void;
+  input(keyCode: PAL_KEY, isPress: boolean): void;
 
   unregister(): void;
 };
