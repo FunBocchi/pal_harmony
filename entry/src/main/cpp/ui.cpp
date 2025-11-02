@@ -172,46 +172,68 @@ LPOBJECTDESC
 PAL_LoadObjectDesc(const char *lpszFileName) {
     RawFile *fp;
     char buf[512];
-    char p_[512];
-    char *p = p_;
+    char *p = NULL;
     tagOBJECTDESC *lpDesc = NULL, *pNew = NULL;
     unsigned int i_;
     fp = OH_ResourceManager_OpenRawFile(mNativeResMgr, lpszFileName);
-    int filelong = OH_ResourceManager_GetRawFileSize(fp);
-//    fp = fopen(lpszFileName, "r");
-
     if (fp == NULL) {
         return NULL;
     }
-    char *tmp = buf;
-    for (int i = 0; i < filelong; i++) {
-        OH_ResourceManager_ReadRawFile(fp, tmp, 1);
-        if (*tmp != '\n') {
-            tmp++;
+    
+    long fileSize = OH_ResourceManager_GetRawFileSize(fp);
+    int bufIndex = 0; // 当前 buf 中写入位置
+    
+    for (int i = 0; i < fileSize; i++) {
+        char ch;
+        // 一次读一个字节到临时变量
+        if (OH_ResourceManager_ReadRawFile(fp, &ch, 1) != 1) {
+            break; // 读取出错，提前退出
+        }
+        if (ch != '\n') {
+            if (bufIndex < sizeof(buf) - 1) {
+                buf[bufIndex++] = ch;
+            }
         } else {
-            // 查找字符串s中首次出现字符=的位置。
+            // 遇到换行，结束当前行：添加 \0
+            buf[bufIndex] = '\0';
+            // 查找 '='
             p = strchr(buf, '=');
             if (p == NULL) {
-                tmp = buf;
+                bufIndex = 0; // 清空缓冲区，继续下一行
                 continue;
             }
             *p = '\0';
-            p++;
+            p++; // 指向 '=' 后的内容
+            
             pNew = (tagOBJECTDESC *)UTIL_calloc(1, sizeof(OBJECTDESC));
-
             sscanf(buf, "%x", &i_);
-//            SAMPLE_LOGI("物品ID %{public}d,%{public}d",i_,i);
             pNew->wObjectID = i_;
-
-
+            
             pNew->lpDesc = (char *)UTIL_calloc(1, strlen(p) + 1);
             strcpy(pNew->lpDesc, p);
-
-
+            
             pNew->next = lpDesc;
             lpDesc = pNew;
             // 开始下一个行
-            tmp = buf;
+            bufIndex = 0;
+        }
+    }
+    
+    // 处理文件末尾没有 \n 的最后一行
+    if (bufIndex > 0) {
+        buf[bufIndex] = '\0';
+        p = strchr(buf, '=');
+        if (p != NULL) {
+            *p = '\0';
+            p++;
+            pNew = (tagOBJECTDESC *)UTIL_calloc(1, sizeof(OBJECTDESC));
+            if (sscanf(buf, "%x", &i_) == 1) {
+                pNew->wObjectID = i_;
+                pNew->lpDesc = (char *)UTIL_calloc(1, strlen(p) + 1);
+                strcpy(pNew->lpDesc, p);
+                pNew->next = lpDesc;
+                lpDesc = pNew;
+            }
         }
     }
 

@@ -38,7 +38,7 @@ enum PALKEY {
     kKeyForce = (1 << 15),
 };
 
-void input_(int a1, int a2);
+void input_(int keyCode, bool isPress);
 void PAL_ClearKeyState(void);
 void PAL_InitInput(void);
 void PAL_ClearKeyStateAll(void);

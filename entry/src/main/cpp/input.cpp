@@ -14,60 +14,86 @@ uv_mutex_t key_mutex;
 
 volatile PALINPUTSTATE g_InputState;
 
-void input_(int a1, int a2) {
+void input_(int keyCode, bool isPress) {
     uv_mutex_lock(&key_mutex);
-    if (a2 == 1) {
-        switch (a1) {
-        case 10: // 上
-
+    if (isPress) {
+        switch (keyCode) {
+        case kKeyUp: // 上
             if (gpGlobals->fInBattle || g_InputState.dir != kDirNorth) {
                 g_InputState.prevdir = (gpGlobals->fInBattle ? kDirUnknown : g_InputState.dir);
                 g_InputState.dir = kDirNorth;
                 g_InputState.dwKeyPress |= kKeyUp;
-                SAMPLE_LOGI("按键上");
             }
             break;
-        case 11: // 下
+        case kKeyDown: // 下
             if (gpGlobals->fInBattle || g_InputState.dir != kDirSouth) {
                 g_InputState.prevdir = (gpGlobals->fInBattle ? kDirUnknown : g_InputState.dir);
                 g_InputState.dir = kDirSouth;
                 g_InputState.dwKeyPress |= kKeyDown;
-                SAMPLE_LOGI("按键下");
             }
-
             break;
-        case 12: // 左
+        case kKeyLeft: // 左
             if (gpGlobals->fInBattle || g_InputState.dir != kDirWest) {
                 g_InputState.prevdir = (gpGlobals->fInBattle ? kDirUnknown : g_InputState.dir);
                 g_InputState.dir = kDirWest;
                 g_InputState.dwKeyPress |= kKeyLeft;
-                SAMPLE_LOGI("按键左");
             }
-
             break;
-        case 13: // 右
+        case kKeyRight: // 右
             if (gpGlobals->fInBattle || g_InputState.dir != kDirEast) {
                 g_InputState.prevdir = (gpGlobals->fInBattle ? kDirUnknown : g_InputState.dir);
                 g_InputState.dir = kDirEast;
                 g_InputState.dwKeyPress |= kKeyRight;
-                SAMPLE_LOGI("按键右");
             }
-
             break;
-        case 20: // 确定
+        case kKeySearch: // 确定
             g_InputState.dwKeyPress |= kKeySearch;
-            SAMPLE_LOGI("按键确定");
             break;
-        case 21: // 取消
+        case kKeyMenu: // 取消
             g_InputState.dwKeyPress |= kKeyMenu;
-            SAMPLE_LOGI("按键取消");
             break;
-
+        case kKeyDefend: // 自动防御
+            if (gpGlobals->fInBattle) {
+                g_InputState.dwKeyPress |= kKeyDefend;
+            }
+            break;
+        case kKeyRepeat: // 重复上一回合的动作
+            if (gpGlobals->fInBattle) {
+                g_InputState.dwKeyPress |= kKeyRepeat;
+            }
+            break;
+        case kKeyForce: // 自动使用最强的法术攻击（如果真气不足则采用一般攻击）
+            if (gpGlobals->fInBattle) {
+                g_InputState.dwKeyPress |= kKeyForce;
+            }
+            break;
+        case kKeyAuto: // 全员围攻（取消按ESC）
+            if (gpGlobals->fInBattle) {
+                g_InputState.dwKeyPress |= kKeyAuto;
+            }
+            break;
+        case kKeyStatus: // 查看全员状态
+            g_InputState.dwKeyPress |= kKeyStatus;
+            break;
+        case kKeyThrowItem: // 投掷
+            g_InputState.dwKeyPress |= kKeyThrowItem;
+            break;
+        case kKeyUseItem: // 使用道具
+            g_InputState.dwKeyPress |= kKeyUseItem;
+            break;
+        case kKeyFlee: // 该回合全员逃跑
+            g_InputState.dwKeyPress |= kKeyFlee;
+            break;
+        case kKeyPgUp: // 上一页
+            g_InputState.dwKeyPress |= kKeyPgUp;
+            break;
+        case kKeyPgDn: // 下一页
+            g_InputState.dwKeyPress |= kKeyPgDn;
+            break;
         default:
             break;
         }
-    }
-    if (a2 == 0) {
+    } else {
         g_InputState.dir = kDirUnknown;
         g_InputState.prevdir = kDirUnknown;
     }

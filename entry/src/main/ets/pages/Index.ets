@@ -15,7 +15,7 @@
 // [Start display_sync_create_xcomponent]
 import testNapi from 'libentry.so';
 import XComponentContext from '../interface/XComponentContext';
-
+import { PAL_KEY } from '../constants/PalKey'
 import { window } from '@kit.ArkUI';
 import { KeyCode } from '@kit.InputKit';
 import { common } from '@kit.AbilityKit';
@@ -74,9 +74,9 @@ struct Index {
               Image($r('app.media.arrowTopLeft'))
                 .onTouch((event: TouchEvent) => {
                   if (event.type === TouchType.Down) {
-                    this.emitKeyEvent(12, 1)
+                    this.emitKeyEvent(PAL_KEY.kKeyLeft, true)
                   } else if (event.type === TouchType.Up) {
-                    this.emitKeyEvent(12, 0)
+                    this.emitKeyEvent(PAL_KEY.kKeyLeft, false)
                   }
                 })
                 .width(this.virtualKeySize)
@@ -85,9 +85,9 @@ struct Index {
               Image($r('app.media.arrowTopRight'))
                 .onTouch((event: TouchEvent) => {
                   if (event.type === TouchType.Down) {
-                    this.emitKeyEvent(10, 1)
+                    this.emitKeyEvent(PAL_KEY.kKeyUp, true)
                   } else if (event.type === TouchType.Up) {
-                    this.emitKeyEvent(10, 0)
+                    this.emitKeyEvent(PAL_KEY.kKeyUp, false)
                   }
                 })
                 .width(this.virtualKeySize)
@@ -99,9 +99,9 @@ struct Index {
               Image($r('app.media.arrowBottomLeft'))
                 .onTouch((event: TouchEvent) => {
                   if (event.type === TouchType.Down) {
-                    this.emitKeyEvent(11, 1)
+                    this.emitKeyEvent(PAL_KEY.kKeyDown, true)
                   } else if (event.type === TouchType.Up) {
-                    this.emitKeyEvent(11, 0)
+                    this.emitKeyEvent(PAL_KEY.kKeyDown, false)
                   }
                 })
                 .width(this.virtualKeySize)
@@ -111,9 +111,9 @@ struct Index {
               Image($r('app.media.arrowBottomRight'))
                 .onTouch((event: TouchEvent) => {
                   if (event.type === TouchType.Down) {
-                    this.emitKeyEvent(13, 1)
+                    this.emitKeyEvent(PAL_KEY.kKeyRight, true)
                   } else if (event.type === TouchType.Up) {
-                    this.emitKeyEvent(13, 0)
+                    this.emitKeyEvent(PAL_KEY.kKeyRight, false)
                   }
                 })
                 .width(this.virtualKeySize)
@@ -129,9 +129,9 @@ struct Index {
             Image($r('app.media.confirm'))
               .onTouch((event: TouchEvent) => {
                 if (event.type === TouchType.Down) {
-                  this.emitKeyEvent(20, 1)
+                  this.emitKeyEvent(PAL_KEY.kKeySearch, true)
                 } else if (event.type === TouchType.Up) {
-                  this.emitKeyEvent(20, 0)
+                  this.emitKeyEvent(PAL_KEY.kKeySearch, false)
                 }
               })
               .width(this.virtualKeySize)
@@ -140,9 +140,9 @@ struct Index {
             Image($r('app.media.cancel'))
               .onTouch((event: TouchEvent) => {
                 if (event.type === TouchType.Down) {
-                  this.emitKeyEvent(21, 1)
+                  this.emitKeyEvent(PAL_KEY.kKeyMenu, true)
                 } else if (event.type === TouchType.Up) {
-                  this.emitKeyEvent(21, 0)
+                  this.emitKeyEvent(PAL_KEY.kKeyMenu, false)
                 }
               })
               .width(this.virtualKeySize)
@@ -165,38 +165,63 @@ struct Index {
     .backgroundImage($r('app.media.gameBackgroundImage'))
     .backgroundImageSize(ImageSize.FILL)
     .onKeyEvent((event: KeyEvent) => {
-      // 通过 keyCode 映射具体按键
       switch (event.keyCode) {
-        case KeyCode.KEYCODE_SPACE: // 空格键
-        case KeyCode.KEYCODE_ENTER: // 回车键
-          this.emitKeyEvent(20, event.type === KeyType.Down ? 1 : 0);
-          break;
-        case KeyCode.KEYCODE_S:
         case KeyCode.KEYCODE_DPAD_DOWN: // 下
-          this.emitKeyEvent(11, event.type === KeyType.Down ? 1 : 0);
+          this.emitKeyEvent(PAL_KEY.kKeyDown, event.type === KeyType.Down);
           break;
-        case KeyCode.KEYCODE_W:
         case KeyCode.KEYCODE_DPAD_UP: // 上
-          this.emitKeyEvent(10, event.type === KeyType.Down ? 1 : 0);
+          this.emitKeyEvent(PAL_KEY.kKeyUp, event.type === KeyType.Down);
           break;
-        case KeyCode.KEYCODE_A:
         case KeyCode.KEYCODE_DPAD_LEFT: // 左
-          this.emitKeyEvent(12, event.type === KeyType.Down ? 1 : 0);
+          this.emitKeyEvent(PAL_KEY.kKeyLeft, event.type === KeyType.Down);
           break;
-        case KeyCode.KEYCODE_D:
         case KeyCode.KEYCODE_DPAD_RIGHT: // 右
-          this.emitKeyEvent(13, event.type === KeyType.Down ? 1 : 0);
+          this.emitKeyEvent(PAL_KEY.kKeyRight, event.type === KeyType.Down);
           break;
-        case KeyCode.KEYCODE_ESCAPE: // 取消
-          this.emitKeyEvent(21, event.type === KeyType.Down ? 1 : 0);
+        case KeyCode.KEYCODE_ENTER:
+        case KeyCode.KEYCODE_SPACE: // 调查、对话
+          this.emitKeyEvent(PAL_KEY.kKeySearch, event.type === KeyType.Down);
+          break;
+        case KeyCode.KEYCODE_ESCAPE: // 菜单、取消
+          this.emitKeyEvent(PAL_KEY.kKeyMenu, event.type === KeyType.Down);
+          break;
+        case KeyCode.KEYCODE_D: // 自动防御
+          this.emitKeyEvent(PAL_KEY.kKeyDefend, event.type === KeyType.Down);
+          break;
+        case KeyCode.KEYCODE_R: // 重复上一回合的动作
+          this.emitKeyEvent(PAL_KEY.kKeyRepeat, event.type === KeyType.Down);
+          break;
+        case KeyCode.KEYCODE_F: // 自动使用最强的法术攻击（如果真气不足则采用一般攻击）
+          this.emitKeyEvent(PAL_KEY.kKeyForce, event.type === KeyType.Down);
+          break;
+        case KeyCode.KEYCODE_A: // 全员围攻（取消按ESC）
+          this.emitKeyEvent(PAL_KEY.kKeyAuto, event.type === KeyType.Down);
+          break;
+        case KeyCode.KEYCODE_S: // 查看全员状态
+          this.emitKeyEvent(PAL_KEY.kKeyStatus, event.type === KeyType.Down);
+          break;
+        case KeyCode.KEYCODE_W: // 投掷/使用装备
+          this.emitKeyEvent(PAL_KEY.kKeyThrowItem, event.type === KeyType.Down);
+          break;
+        case KeyCode.KEYCODE_E: // 使用道具（如果道具不足则自动防御）
+          this.emitKeyEvent(PAL_KEY.kKeyUseItem, event.type === KeyType.Down);
+          break;
+        case KeyCode.KEYCODE_Q: // 该回合全员逃跑/退出游戏
+          this.emitKeyEvent(PAL_KEY.kKeyFlee, event.type === KeyType.Down);
+          break;
+        case KeyCode.KEYCODE_PAGE_UP: // 上一页
+          this.emitKeyEvent(PAL_KEY.kKeyPgUp, event.type === KeyType.Down);
+          break;
+        case KeyCode.KEYCODE_PAGE_DOWN: // 下一页
+          this.emitKeyEvent(PAL_KEY.kKeyPgDn, event.type === KeyType.Down);
           break;
       }
     })
   }
 
   // 按键触发
-  emitKeyEvent(key: number, isDown: 0 | 1) {
-    this.xComponentContext?.input(key, isDown);
+  emitKeyEvent(keyCode: PAL_KEY, isPress: boolean) {
+    this.xComponentContext?.input(keyCode, isPress);
   }
 
   // 设置画布大小
