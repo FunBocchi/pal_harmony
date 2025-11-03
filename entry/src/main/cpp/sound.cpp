@@ -41,8 +41,8 @@ void PAL_PlayMUS(int iNumRIX, bool fLoop, float flFadeTime) {
     if (PAL_PlayMUS_tmp != iNumRIX) {
         if (iNumRIX) {
             RawFile *f = OH_ResourceManager_OpenRawFile(mNativeResMgr, va("musics/%.3d%s", iNumRIX, ".mp3"));
-            is_bgm_fLoop_player(fLoop);
             BGM_AVplayer(f);
+            is_bgm_fLoop_player(fLoop);
         } else {
             BGM_Pause();
         }
