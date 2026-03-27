@@ -52,6 +52,18 @@
           ]
         }
       ]
+    },
+    {
+      "name": "game_core",
+      "srcPath": "./features/game_core",
+      "targets": [
+        {
+          "name": "default",
+          "applyToProducts": [
+            "default"
+          ]
+        }
+      ]
     }
   ]
 }
